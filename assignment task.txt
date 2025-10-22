@@ -1,0 +1,117 @@
+1) Difference between Method Overloading and Method Overriding (in terms of Inheritance):
+ 
+Example:
+
+// Overloading
+class Example {
+    void show(int a) {}
+    void show(String s) {}
+}
+
+// Overriding
+class Parent {
+    void display() {}
+}
+class Child extends Parent {
+    void display() {} // overridden
+}
+
+2) Can you inherit a private method? If not, why?
+
+ No, private methods cannot be inherited.
+
+➡ Reason:
+Private methods are accessible only within the same class, not visible to subclasses.
+Hence, the child class cannot access or override them.
+
+Example:
+
+class Parent {
+    private void show() {
+        System.out.println("Parent show");
+    }
+}
+
+class Child extends Parent {
+    // Cannot override 'show' because it is private
+}
+
+3) Can a final class be inherited? Give an example.
+
+ No, a final class cannot be inherited.
+
+➡ Reason:
+Declaring a class as final means it cannot have child classes (prevents inheritance).
+
+Example:
+
+final class A {
+    void display() {
+        System.out.println("Final class A");
+    }
+}
+
+//  Error: Cannot inherit from final class A
+class B extends A {
+}
+
+4) What will happen if a parent class reference points to a child class object?
+
+ It is allowed — this is called upcasting.
+However, only parent class methods and variables can be accessed (unless overridden).
+
+Example:
+
+class Parent {
+    void show() { System.out.println("Parent show"); }
+}
+
+class Child extends Parent {
+    void show() { System.out.println("Child show"); }
+    void display() { System.out.println("Child display"); }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Parent p = new Child();  // upcasting
+        p.show();    // Output: Child show (runtime polymorphism)
+        // p.display(); //  Not allowed
+    }
+}
+
+
+➡ Output: Child show
+Because method overriding allows runtime binding.
+
+5) Can you access the parent class constructor from a child class? If yes, how?
+
+ Yes, using the super() keyword.
+
+➡ The super() call must be the first statement in the child class constructor.
+
+Example:
+
+class Parent {
+    Parent() {
+        System.out.println("Parent constructor");
+    }
+}
+
+class Child extends Parent {
+    Child() {
+        super(); // calls Parent constructor
+        System.out.println("Child constructor");
+    }
+}
+
+public class Test {
+    public static void main(String[] args) {
+        Child c = new Child();
+    }
+}
+
+
+Output:
+
+Parent constructor
+Child constructor
